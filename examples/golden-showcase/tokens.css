@@ -4,92 +4,138 @@
  * Directional-Neutral (100% CSS Logical Properties).
  *
  * Semantic Contrast Verification (WCAG 2.2 Math):
- *   - [light] surface.canvas vs content.primary: 17.1:1 (WCAG AAA)
- *   - [light] surface.panel vs content.primary: 17.9:1 (WCAG AAA)
- *   - [light] action.primary vs content.inverse: 7.9:1 (WCAG AAA)
- *   - [dark] surface.canvas vs content.primary: 19.3:1 (WCAG AAA)
- *   - [dark] surface.panel vs content.primary: 17.1:1 (WCAG AAA)
- *   - [dark] action.primary vs content.inverse: 6.3:1 (WCAG AA)
- * Note: Full interface markup contrast is certified via gates/gate_contrast_wcag.py.
+ *   - [light] Content Primary on Canvas (surface.canvas vs content.primary): 17.1:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Primary on Panel (surface.panel vs content.primary): 17.9:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Primary on Subtle Surface (surface.subtle vs content.primary): 16.3:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Primary on Elevated Surface (surface.elevated vs content.primary): 17.9:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Secondary on Canvas (surface.canvas vs content.secondary): 7.2:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Secondary on Panel (surface.panel vs content.secondary): 7.6:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Secondary on Subtle Surface (surface.subtle vs content.secondary): 6.9:1 (WCAG AA - Tier: normal_text)
+ *   - [light] Content Secondary on Elevated Surface (surface.elevated vs content.secondary): 7.6:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Tertiary on Canvas (surface.canvas vs content.tertiary): 4.5:1 (WCAG AA - Tier: normal_text)
+ *   - [light] Content Tertiary on Panel (surface.panel vs content.tertiary): 4.8:1 (WCAG AA - Tier: normal_text)
+ *   - [light] Inverse Text on Action Primary (action.primary vs content.inverse): 7.9:1 (WCAG AAA - Tier: action_text)
+ *   - [light] Inverse Text on Action Primary Hover (action.primaryHover vs content.inverse): 9.9:1 (WCAG AAA - Tier: action_text)
+ *   - [light] Inverse Text on Action Danger (action.danger vs content.inverse): 6.5:1 (WCAG AA - Tier: action_text)
+ *   - [light] Inverse Text on Action Danger Hover (action.dangerHover vs content.inverse): 8.3:1 (WCAG AAA - Tier: action_text)
+ *   - [light] Border Strong on Surface Panel (surface.panel vs border.strong): 7.6:1 (WCAG AAA - Tier: ui_control)
+ *   - [light] Border Strong on Surface Canvas (surface.canvas vs border.strong): 7.2:1 (WCAG AAA - Tier: ui_control)
+ *   - [light] Focus Indicator on Surface Canvas (surface.canvas vs border.focus): 7.6:1 (WCAG AAA - Tier: ui_control)
+ *   - [light] Focus Indicator on Surface Panel (surface.panel vs border.focus): 7.9:1 (WCAG AAA - Tier: ui_control)
+ *   - [light] Action Primary Control Boundary on Canvas (surface.canvas vs action.primary): 7.6:1 (WCAG AAA - Tier: ui_control)
+ *   - [light] Action Danger Control Boundary on Canvas (surface.canvas vs action.danger): 6.2:1 (WCAG AAA - Tier: ui_control)
+ *   - [dark] Content Primary on Canvas (surface.canvas vs content.primary): 19.3:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Primary on Panel (surface.panel vs content.primary): 17.1:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Primary on Subtle Surface (surface.subtle vs content.primary): 14.0:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Primary on Elevated Surface (surface.elevated vs content.primary): 14.0:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Secondary on Canvas (surface.canvas vs content.secondary): 13.6:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Secondary on Panel (surface.panel vs content.secondary): 12.0:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Secondary on Subtle Surface (surface.subtle vs content.secondary): 9.9:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Secondary on Elevated Surface (surface.elevated vs content.secondary): 9.9:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Tertiary on Canvas (surface.canvas vs content.tertiary): 7.9:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Tertiary on Panel (surface.panel vs content.tertiary): 7.0:1 (WCAG AA - Tier: normal_text)
+ *   - [dark] Inverse Text on Action Primary (action.primary vs content.inverse): 6.3:1 (WCAG AA - Tier: action_text)
+ *   - [dark] Inverse Text on Action Primary Hover (action.primaryHover vs content.inverse): 7.9:1 (WCAG AAA - Tier: action_text)
+ *   - [dark] Inverse Text on Action Danger (action.danger vs content.inverse): 4.8:1 (WCAG AA - Tier: action_text)
+ *   - [dark] Inverse Text on Action Danger Hover (action.dangerHover vs content.inverse): 6.5:1 (WCAG AA - Tier: action_text)
+ *   - [dark] Border Strong on Surface Panel (surface.panel vs border.strong): 7.0:1 (WCAG AAA - Tier: ui_control)
+ *   - [dark] Border Strong on Surface Canvas (surface.canvas vs border.strong): 7.9:1 (WCAG AAA - Tier: ui_control)
+ *   - [dark] Focus Indicator on Surface Canvas (surface.canvas vs border.focus): 6.8:1 (WCAG AAA - Tier: ui_control)
+ *   - [dark] Focus Indicator on Surface Panel (surface.panel vs border.focus): 6.0:1 (WCAG AAA - Tier: ui_control)
+ *   - [dark] Action Primary Control Boundary on Canvas (surface.canvas vs action.primary): 3.2:1 (WCAG AA - Tier: ui_control)
+ *   - [dark] Action Danger Control Boundary on Canvas (surface.canvas vs action.danger): 4.2:1 (WCAG AA - Tier: ui_control)
+ *
+ * NOTE: This is a compile-time mathematical token contrast audit for semantic token pairs.
+ * It certifies token design contracts, NOT full-interface WCAG conformance.
+ * Full runtime DOM and markup accessibility verification must be run using gates/gate_contrast_wcag.py.
  */
 
 :root {
-  /* --- Semantic Tokens (Light Default) --- */
-  --ot-surface-canvas: #f8fafc;
-  --ot-surface-panel: #ffffff;
-  --ot-surface-subtle: #f1f5f9;
-  --ot-surface-elevated: #ffffff;
-  --ot-content-primary: #0f172a;
-  --ot-content-secondary: #475569;
-  --ot-content-tertiary: #64748b;
-  --ot-content-inverse: #ffffff;
-  --ot-border-subtle: #e2e8f0;
-  --ot-border-strong: #475569;
-  --ot-border-focus: #4338ca;
-  --ot-action-primary: #4338ca;
-  --ot-action-primaryHover: #3730a3;
-  --ot-action-danger: #b91c1c;
-  --ot-action-dangerHover: #991b1b;
-
-  /* --- Spacing Scale (4px DTCG multiples) --- */
+  /* --- Primitive Scale (spacing, radius, font) --- */
   --ot-space-1: 0.25rem;
+  --ot-space-12: 3rem;
+  --ot-space-16: 4rem;
   --ot-space-2: 0.5rem;
   --ot-space-3: 0.75rem;
   --ot-space-4: 1rem;
   --ot-space-6: 1.5rem;
   --ot-space-8: 2rem;
-
-  /* --- Radii Tokens --- */
-  --ot-radius-sm: 0.25rem;
-  --ot-radius-md: 0.375rem;
-  --ot-radius-lg: 0.5rem;
   --ot-radius-full: 9999px;
+  --ot-radius-lg: 12px;
+  --ot-radius-md: 8px;
+  --ot-radius-none: 0px;
+  --ot-radius-sm: 4px;
+  --ot-radius-xl: 16px;
+  --ot-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ot-font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif;
 
-  /* --- Typography & Motion Tokens --- */
-  --ot-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --ot-font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
-  --ot-motion-snappy: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* --- Motion Springs --- */
+  --ot-motion-expressive: 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  --ot-motion-snappy: 220ms cubic-bezier(0.2, 0.0, 0, 1.0);
+  --ot-motion-standard: 300ms cubic-bezier(0.2, 0.0, 0, 1.0);
 
-  /* --- Status Indicators --- */
-  --ot-color-success-500: #10b981;
-  --ot-color-warning-500: #f59e0b;
+  /* --- Cognitive Ergonomics & Fitts Law --- */
+  --ot-fittsLaw-compactTarget: 28px;
+  --ot-fittsLaw-minimumDesktopTarget: 32px;
+  --ot-fittsLaw-minimumTouchTarget: 44px;
+  --ot-fittsLaw-safeMarginBetweenTargets: 8px;
+  --ot-millersLaw-maxFormFieldsPerStep: 6;
+  --ot-millersLaw-maxPrimaryNavItems: 7;
+  --ot-millersLaw-maxStatCardsPerRow: 4;
+
+  /* --- Semantic Tokens (Light Default) --- */
+  --ot-action-danger: #b91c1c;
+  --ot-action-dangerHover: #991b1b;
+  --ot-action-primary: #4338ca;
+  --ot-action-primaryHover: #3730a3;
+  --ot-border-focus: #4338ca;
+  --ot-border-strong: #475569;
+  --ot-border-subtle: #e2e8f0;
+  --ot-content-inverse: #ffffff;
+  --ot-content-primary: #0f172a;
+  --ot-content-secondary: #475569;
+  --ot-content-tertiary: #64748b;
+  --ot-surface-canvas: #f8fafc;
+  --ot-surface-elevated: #ffffff;
+  --ot-surface-panel: #ffffff;
+  --ot-surface-subtle: #f1f5f9;
 }
 
 /* --- Semantic Tokens (Dark Mode) --- */
 [data-theme="dark"] {
-  --ot-surface-canvas: #020617;
-  --ot-surface-panel: #0f172a;
-  --ot-surface-subtle: #1e293b;
-  --ot-surface-elevated: #1e293b;
+  --ot-action-danger: #dc2626;
+  --ot-action-dangerHover: #b91c1c;
+  --ot-action-primary: #4f46e5;
+  --ot-action-primaryHover: #4338ca;
+  --ot-border-focus: #818cf8;
+  --ot-border-strong: #94a3b8;
+  --ot-border-subtle: #1e293b;
+  --ot-content-inverse: #ffffff;
   --ot-content-primary: #f8fafc;
   --ot-content-secondary: #cbd5e1;
   --ot-content-tertiary: #94a3b8;
-  --ot-content-inverse: #ffffff;
-  --ot-border-subtle: #1e293b;
-  --ot-border-strong: #94a3b8;
-  --ot-border-focus: #4f46e5;
-  --ot-action-primary: #4f46e5;
-  --ot-action-primaryHover: #4338ca;
-  --ot-action-danger: #dc2626;
-  --ot-action-dangerHover: #b91c1c;
+  --ot-surface-canvas: #020617;
+  --ot-surface-elevated: #1e293b;
+  --ot-surface-panel: #0f172a;
+  --ot-surface-subtle: #1e293b;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ot-surface-canvas: #020617;
-    --ot-surface-panel: #0f172a;
-    --ot-surface-subtle: #1e293b;
-    --ot-surface-elevated: #1e293b;
+    --ot-action-danger: #dc2626;
+    --ot-action-dangerHover: #b91c1c;
+    --ot-action-primary: #4f46e5;
+    --ot-action-primaryHover: #4338ca;
+    --ot-border-focus: #818cf8;
+    --ot-border-strong: #94a3b8;
+    --ot-border-subtle: #1e293b;
+    --ot-content-inverse: #ffffff;
     --ot-content-primary: #f8fafc;
     --ot-content-secondary: #cbd5e1;
     --ot-content-tertiary: #94a3b8;
-    --ot-content-inverse: #ffffff;
-    --ot-border-subtle: #1e293b;
-    --ot-border-strong: #94a3b8;
-    --ot-border-focus: #4f46e5;
-    --ot-action-primary: #4f46e5;
-    --ot-action-primaryHover: #4338ca;
-    --ot-action-danger: #dc2626;
-    --ot-action-dangerHover: #b91c1c;
+    --ot-surface-canvas: #020617;
+    --ot-surface-elevated: #1e293b;
+    --ot-surface-panel: #0f172a;
+    --ot-surface-subtle: #1e293b;
   }
 }

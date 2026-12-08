@@ -330,28 +330,73 @@ def compile_tokens(tokens_dir):
         ":root {"
     ])
 
-    # 1. Motion tokens (sorted deterministically)
-    if 'motion' in motion and isinstance(motion['motion'], dict):
+    # 1. Primitive dimensions and font families. The semantic layer references
+    #    primitives by name, so components need these exposed as custom properties
+    #    (--ot-space-*, --ot-radius-*, --ot-font-*). Previously the compiler
+    #    inlined primitives into semantic values and never emitted them, leaving
+    #    every --ot-space-*/--ot-radius-*/--ot-font-* reference in the showcase
+    #    undefined at runtime.
+    prim_lines = []
+    dimension = prims.get('dimension', {})
+    if isinstance(dimension, dict):
+        for scale in ('spacing', 'radius'):
+            group = dimension.get(scale, {})
+            if not isinstance(group, dict):
+                continue
+            # `spacing` is the CSS convention name for --ot-space-*: every
+            # showcase and template consumes --ot-space-N, never --ot-spacing-N.
+            css_scale = 'space' if scale == 'spacing' else scale
+            for k in sorted(group.keys()):
+                v = group[k]
+                if isinstance(v, dict) and '$value' in v:
+                    prim_lines.append(f"  --ot-{css_scale}-{k}: {v['$value']};")
+    font_family = prims.get('fontFamily', {})
+    if isinstance(font_family, dict):
+        for k in sorted(font_family.keys()):
+            v = font_family[k]
+            if isinstance(v, dict) and '$value' in v:
+                prim_lines.append(f"  --ot-font-{k}: {v['$value']};")
+    if prim_lines:
+        lines.append("  /* --- Primitive Scale (spacing, radius, font) --- */")
+        lines.extend(prim_lines)
+        lines.append("")
+
+    # 2. Motion tokens. motion.json is rooted at "physics" (spring descriptors),
+    #    each carrying a cssFallback that is what CSS can actually consume.
+    physics = motion.get('physics') if isinstance(motion, dict) else None
+    if isinstance(physics, dict):
         lines.append("  /* --- Motion Springs --- */")
-        for k in sorted(motion['motion'].keys()):
-            v = motion['motion'][k]
-            val = v.get('$value', '')
-            lines.append(f"  --ot-motion-{k}: {val};")
+        for k in sorted(physics.keys()):
+            v = physics[k]
+            if not isinstance(v, dict):
+                continue
+            val = v.get('cssFallback') or v.get('$value')
+            if val:
+                lines.append(f"  --ot-motion-{k}: {val};")
         lines.append("")
 
-    # 2. Ergonomics tokens (sorted deterministically)
-    if 'ergonomics' in ergo and isinstance(ergo['ergonomics'], dict):
-        lines.append("  /* --- Cognitive Ergonomics & Fitts Law --- */")
-        for category in sorted(ergo['ergonomics'].keys()):
-            items = ergo['ergonomics'][category]
-            if isinstance(items, dict):
-                for k in sorted(items.keys()):
-                    v = items[k]
-                    val = v.get('$value', '')
-                    lines.append(f"  --ot-{category}-{k}: {val};")
-        lines.append("")
+    # 3. Ergonomics tokens. ergonomics.json is rooted directly at its categories
+    #    (fittsLaw, cognitiveDensity, millersLaw); it has no "ergonomics" wrapper.
+    if isinstance(ergo, dict):
+        categories = [k for k in ergo if not k.startswith('$')]
+        emitted = False
+        for category in sorted(categories):
+            items = ergo[category]
+            if not isinstance(items, dict):
+                continue
+            for k in sorted(items.keys()):
+                v = items[k]
+                val = v.get('$value') if isinstance(v, dict) else v
+                if val is None:
+                    continue
+                if not emitted:
+                    lines.append("  /* --- Cognitive Ergonomics & Fitts Law --- */")
+                    emitted = True
+                lines.append(f"  --ot-{category}-{k}: {val};")
+        if emitted:
+            lines.append("")
 
-    # 3. Light Semantic Theme (sorted deterministically)
+    # 4. Light Semantic Theme (sorted deterministically)
     lines.append("  /* --- Semantic Tokens (Light Default) --- */")
     for group_name in sorted(light_theme.keys()):
         group_data = light_theme[group_name]
@@ -365,7 +410,7 @@ def compile_tokens(tokens_dir):
     lines.append("}")
     lines.append("")
 
-    # 4. Dark Semantic Theme (sorted deterministically)
+    # 5. Dark Semantic Theme (sorted deterministically)
     if dark_theme:
         lines.append("/* --- Semantic Tokens (Dark Mode) --- */")
         lines.append('[data-theme="dark"] {')
