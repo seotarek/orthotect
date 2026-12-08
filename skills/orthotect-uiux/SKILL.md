@@ -26,7 +26,7 @@ Refer to the formal schema in `knowledge/schemas/design-reasoning.schema.json`:
 15. **Motion Character:** Spring physics, duration tokens, `prefers-reduced-motion` fallbacks.
 16. **Anti-Patterns to Avoid:** Banned purple AI gradients, emoji icon pollution, physical coordinates.
 17. **Implementation Stack:** Framework (HTML, React, Vue, Svelte), CSS architecture.
-18. **Verification Requirements:** Execution of all 6 deterministic quality gates.
+18. **Verification Requirements:** Execution of all 7 deterministic quality gates.
 19. **Confidence & Limitations:** Boundary checks, explicit fallback states.
 
 ## Workflow Pipeline

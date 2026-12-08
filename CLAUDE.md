@@ -15,7 +15,7 @@ Orthotect is an enterprise-grade interface engineering platform and deterministi
 
 ### Quality Gates & Verification
 ```bash
-# Run all 6 deterministic quality gates in parallel (sub-600ms)
+# Run all 7 deterministic quality gates in parallel (sub-600ms)
 python3 gates/run_all_gates.py docs
 python3 gates/run_all_gates.py examples/golden-showcase
 
