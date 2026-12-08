@@ -56,6 +56,46 @@
       align-items: center;
       gap: var(--ot-space-3);
     }
+    .system-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ot-space-2);
+      align-items: center;
+      padding-inline: var(--ot-space-6);
+      padding-block: var(--ot-space-3);
+      border-block-end: 1px solid var(--ot-border-subtle);
+      background-color: var(--ot-surface-subtle);
+    }
+    .system-switcher .label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ot-content-secondary);
+      margin-inline-end: var(--ot-space-2);
+    }
+    .system-btn {
+      min-block-size: var(--ot-fitts-law-minimum-touch-target, 44px);
+      min-inline-size: var(--ot-fitts-law-minimum-touch-target, 44px);
+      padding-inline: var(--ot-space-3);
+      border: 1px solid var(--ot-border-strong);
+      border-radius: var(--ot-radius-full, 9999px);
+      background-color: var(--ot-surface-panel);
+      color: var(--ot-content-primary);
+      font-family: var(--ot-font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .system-btn[aria-pressed="true"] {
+      background-color: var(--ot-action-primary);
+      color: var(--ot-content-inverse);
+      border-color: var(--ot-action-primary);
+    }
+    .system-btn:focus-visible {
+      outline: 3px solid var(--ot-border-focus);
+      outline-offset: 2px;
+    }
     .main-content {
       flex: 1;
       padding: var(--ot-space-6);
@@ -283,11 +323,20 @@
       </div>
     </header>
 
+    <nav class="system-switcher" aria-label="Design system">
+      <span class="label">System</span>
+      <button class="system-btn" type="button" data-system="core" aria-pressed="true">Core</button>
+      <button class="system-btn" type="button" data-system="ember" aria-pressed="false">Ember</button>
+      <button class="system-btn" type="button" data-system="verdant" aria-pressed="false">Verdant</button>
+      <button class="system-btn" type="button" data-system="slate" aria-pressed="false">Slate</button>
+      <button class="system-btn" type="button" data-system="lumen" aria-pressed="false">Lumen</button>
+    </nav>
+
     <main class="main-content">
       <section class="hero-stat" aria-labelledby="revenue-heading">
         <div class="hero-label" id="revenue-heading">Net Recurring Yield</div>
         <div class="hero-figure">$4,850,210.00</div>
-        <p style="color: var(--ot-content-secondary); font-size: 0.875rem;">
+        <p dir="auto" style="color: var(--ot-content-secondary); font-size: 0.875rem;">
           Verified across 12 region shards with zero latency drift.
         </p>
       </section>
@@ -303,7 +352,7 @@
         </div>
         <div class="card">
           <span class="card-title">FSM State Drift</span>
-          <span class="card-val" style="color: var(--ot-color-success-500);">0.00%</span>
+          <span class="card-val" style="color: var(--ot-content-positive);">0.00%</span>
         </div>
       </section>
 
@@ -363,7 +412,7 @@
         <button id="btn-close-modal" class="btn btn-secondary" style="padding-inline: 0.5rem; padding-block: 0.25rem;" aria-label="Close Dialog">✕</button>
       </div>
       <div class="modal-body">
-        <p id="modal-desc">Adjust node replication parameters. Focus is trapped within this dialog while active.</p>
+        <p id="modal-desc" dir="auto">Adjust node replication parameters. Focus is trapped within this dialog while active.</p>
         <label for="shard-name-input" style="font-size: 0.8rem; font-weight: 600; display: block; margin-block-start: var(--ot-space-2);">Shard Identifier</label>
         <input type="text" id="shard-name-input" class="modal-input" value="shard-me-central-04" />
         <div id="modal-error-banner" class="modal-error-banner" style="display: none;" role="alert"></div>
@@ -388,6 +437,57 @@
         document.documentElement.setAttribute('data-theme', next);
       });
     }
+
+    // Design-system switcher. Same double-submission contract as the deploy FSM:
+    // while a stylesheet is loading every button is inert, and a stale load can
+    // never win the race against a newer selection.
+    const SYSTEM_STYLESHEETS = {
+      core: 'systems/core.css',
+      ember: 'systems/ember.css',
+      verdant: 'systems/verdant.css',
+      slate: 'systems/slate.css',
+      lumen: 'systems/lumen.css'
+    };
+    const systemButtons = Array.from(document.querySelectorAll('[data-system]'));
+    let systemBusy = false;
+    let systemRequested = 'core';
+
+    const systemLink = (() => {
+      const existing = document.querySelector('link[data-ot-system]');
+      if (existing) return existing;
+      const el = document.createElement('link');
+      el.rel = 'stylesheet';
+      el.dataset.otSystem = 'active';
+      document.head.appendChild(el);
+      return el;
+    })();
+
+    function applySystem(id) {
+      const href = SYSTEM_STYLESHEETS[id];
+      if (!href) return;
+      systemRequested = id;
+      if (systemBusy) return; // double-submission lock
+      systemBusy = true;
+      const settle = () => {
+        systemBusy = false;
+        // Only the most recently requested system may take effect.
+        if (systemRequested !== id) {
+          applySystem(systemRequested);
+          return;
+        }
+        systemButtons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.system === id));
+        });
+        document.documentElement.dataset.otSystem = id;
+      };
+      systemLink.onload = settle;
+      systemLink.onerror = settle;
+      systemLink.href = href;
+    }
+
+    systemButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applySystem(btn.dataset.system));
+    });
 
     // BiDi toggle
     const bidiBtn = document.getElementById('toggle-bidi');

@@ -1,0 +1,27 @@
+{
+  "id": "lumen",
+  "name": "Lumen",
+  "tier": "public-accessibility",
+  "tagline": "Clear for everyone, first time.",
+  "context": "Public-sector services, patient access, low-vision support",
+  "motif": "Focus halo",
+  "motifDescription": "A single static focus halo and 48px targets. Motion is zero by design.",
+  "fontSans": "'Atkinson Hyperlegible', 'Noto Sans', system-ui, sans-serif",
+  "fontMono": "'Atkinson Hyperlegible Mono', ui-monospace, monospace",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "palette": {
+    "neutralBase": "#3a3a3a",
+    "brandBase": "#0e7490",
+    "dangerBase": "#b91c1c",
+    "support": {
+      "focusring": "#1e40af",
+      "warning": "#a16207"
+    }
+  },
+  "motion": {
+    "snappy": "0ms",
+    "standard": "0ms",
+    "expressive": "0ms"
+  },
+  "contrastPairs": 40
+}

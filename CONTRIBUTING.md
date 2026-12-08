@@ -24,7 +24,7 @@ naming what is missing; in CI they fail, because silently shrinking coverage is 
 Verify that the reference showcase satisfies all six objective gates:
 ```bash
 npx orthotect verify examples/golden-showcase
-npx orthotect verify .            # the same six gates against Orthotect's own source
+npx orthotect verify .            # the same seven gates against Orthotect's own source
 ```
 
 ### 4. Code Standards & Invariants

@@ -158,6 +158,16 @@ class TestOrthotectE2E(unittest.TestCase):
         self.assertEqual(res.returncode, 0)
         self.assertIn("ALL GATES PASSED", res.stdout)
 
+    def _registered_gate_count(self):
+        """Number of gates the orchestrator actually declares, read from source."""
+        import re
+        runner = os.path.join(self.root_dir, 'gates', 'run_all_gates.py')
+        with open(runner, encoding='utf-8') as f:
+            source = f.read()
+        block = re.search(r'\n    gates = \[(.*?)\n    \]', source, re.S)
+        self.assertIsNotNone(block, 'could not locate the gate registry in run_all_gates.py')
+        return len(re.findall(r'^\s*\(', block.group(1), re.M))
+
     def test_e2e_verify_json_format(self):
         """Positive test: 'orthotect verify --json' produces valid JSON scorecard."""
         _require_parse5(self)
@@ -171,7 +181,11 @@ class TestOrthotectE2E(unittest.TestCase):
         self.assertNotEqual(json_start, -1)
         data = json.loads(res.stdout[json_start:])
         self.assertTrue(data['allPassed'])
-        self.assertEqual(len(data['gates']), 6)
+        # Derive the expected count from the orchestrator registry instead of
+        # hardcoding it, so adding a gate cannot silently break this assertion.
+        expected = self._registered_gate_count()
+        self.assertEqual(len(data['gates']), expected)
+        self.assertEqual(len(data['gates']), len({g['name'] for g in data['gates']}))
 
     def test_e2e_verify_markdown_format(self):
         """Positive test: 'orthotect verify --md' produces clean Markdown report."""

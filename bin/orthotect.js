@@ -639,6 +639,58 @@ fi
     break;
   }
 
+  case 'systems': {
+    printBanner();
+    const action = args[1] || 'list';
+    const systemsManifestPath = path.join(rootDir, 'core', 'tokens', 'systems.json');
+    if (!fs.existsSync(systemsManifestPath)) {
+      console.error('❌ No multi-system manifest found at core/tokens/systems.json');
+      process.exit(EXIT_TOOL_ERROR);
+    }
+    const systemsManifest = JSON.parse(fs.readFileSync(systemsManifestPath, 'utf-8'));
+    const compilerScript = path.join(rootDir, 'core', 'compiler.py');
+
+    if (action === 'list') {
+      console.log('Orthotect design systems:\n');
+      for (const sys of systemsManifest.systems) {
+        console.log(`  ${sys.id.padEnd(10)} ${String(sys.tier).padEnd(24)} ${sys.name}`);
+      }
+      console.log('\nCompile one with: npx orthotect systems build <id> [--out <dir>]');
+      break;
+    }
+
+    if (action === 'build') {
+      const wanted = args[2] && !args[2].startsWith('--') ? args[2] : null;
+      const outIdx = args.indexOf('--out') !== -1 ? args.indexOf('--out') + 1 : -1;
+      const outDir = outIdx !== -1 && args[outIdx]
+        ? path.resolve(process.cwd(), args[outIdx])
+        : path.join(rootDir, 'examples', 'golden-showcase', 'systems');
+      fs.mkdirSync(outDir, { recursive: true });
+
+      const targets = wanted
+        ? systemsManifest.systems.filter((s) => s.id === wanted)
+        : systemsManifest.systems;
+      if (wanted && targets.length === 0) {
+        console.error(`❌ Unknown design system: ${wanted}`);
+        process.exit(EXIT_TOOL_ERROR);
+      }
+      for (const sys of targets) {
+        const tokensDir = path.join(rootDir, sys.path);
+        const outFile = path.join(outDir, `${sys.id}.css`);
+        console.log(`Compiling ${sys.id} from ${sys.path} ...`);
+        const res = spawnSync('python3', [compilerScript, tokensDir, outFile], {
+          stdio: 'inherit',
+          cwd: rootDir
+        });
+        if (res.status !== 0) exitWithChildStatus(res.status);
+      }
+      break;
+    }
+
+    console.error(`Usage: orthotect systems <list|build [id]> [--out <dir>]`);
+    process.exit(EXIT_TOOL_ERROR);
+  }
+
   case 'knowledge': {
     const kbScript = path.join(rootDir, 'core', 'knowledge_search.py');
     const pyArgs = [kbScript, ...args.slice(1)];
@@ -849,7 +901,7 @@ fi
     console.log("Usage: npx orthotect <command> [target_directory] [options]");
     console.log("\nCore Commands:");
     console.log("  doctor                                 Check environment, gates, skills, and knowledge health");
-    console.log("  verify | audit [path] [--fix] [--json] Run all 6 deterministic quality gates (with auto-healing --fix)");
+    console.log("  verify | audit [path] [--fix] [--json] Run all 7 deterministic quality gates (with auto-healing --fix)");
     console.log("  security [path] [--json] [--md]        Run enterprise cybersecurity & vulnerability audit gate");
     console.log("  explain <rule-id> [--json] [--md]      Show the citation and rationale behind a gate rule");
     console.log("  explain --search <term>                Find rules by keyword (e.g. innerHTML, contrast)");
@@ -859,6 +911,7 @@ fi
     console.log("  context <inspect|chunk|skeleton>       Profile token density, chunk code, and generate symbol skeletons");
     console.log("  skills [list|search|show|validate]     Inspect and validate autonomous agent skills");
     console.log("  knowledge [query] [-c cat] [--json]    Search the UI/UX knowledge base and style recipes");
+    console.log("  systems <list|build [id]> [--out <dir>] List and compile the multi-system DTCG token sets");
     console.log("  design <system|page|init>              Design system tools and style recipe page scaffolding");
     console.log("\nExamples:");
     console.log("  npx orthotect doctor");

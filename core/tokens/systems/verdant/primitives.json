@@ -1,0 +1,161 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "color": {
+    "neutral": {
+      "0": "#f9f9f9",
+      "50": "#f1f2f1",
+      "100": "#e4e6e5",
+      "200": "#cacdcc",
+      "300": "#a7adaa",
+      "400": "#7c8581",
+      "500": "#33403a",
+      "600": "#2b3631",
+      "700": "#232c28",
+      "800": "#1b211e",
+      "900": "#111614",
+      "950": "#0b0d0c"
+    },
+    "brand": {
+      "0": "#f8fbf9",
+      "50": "#eff6f1",
+      "100": "#e1eee6",
+      "200": "#c2decd",
+      "300": "#9ac8ac",
+      "400": "#69ae83",
+      "500": "#15803d",
+      "600": "#126c33",
+      "700": "#0e582a",
+      "800": "#0b4320",
+      "900": "#072c15",
+      "950": "#041b0d"
+    },
+    "danger": {
+      "0": "#fdf8f8",
+      "50": "#faefef",
+      "100": "#f6e1e1",
+      "200": "#edc4c4",
+      "300": "#e19d9d",
+      "400": "#d26e6e",
+      "500": "#b91c1c",
+      "600": "#9b1818",
+      "700": "#801313",
+      "800": "#600f0f",
+      "900": "#3f0a0a",
+      "950": "#270606"
+    },
+    "info": {
+      "0": "#f8fbfc",
+      "50": "#eef5f7",
+      "100": "#e0edf1",
+      "200": "#c0dbe2",
+      "300": "#97c3cf",
+      "400": "#65a6b8",
+      "500": "#0e7490",
+      "600": "#0c6179",
+      "700": "#0a5063",
+      "800": "#073c4b",
+      "900": "#052731",
+      "950": "#03181e"
+    },
+    "warning": {
+      "0": "#fcfaf8",
+      "50": "#f8f4ee",
+      "100": "#f3ebdf",
+      "200": "#e7d6bf",
+      "300": "#d7bb94",
+      "400": "#c39b60",
+      "500": "#a16207",
+      "600": "#875206",
+      "700": "#6f4405",
+      "800": "#543304",
+      "900": "#372102",
+      "950": "#221501"
+    },
+    "success": {
+      "0": "#f5faf8",
+      "50": "#e7f2ee",
+      "100": "#cfe4dc",
+      "200": "#9fcaba",
+      "300": "#6faf97",
+      "400": "#3f9575",
+      "500": "#0f7a52",
+      "600": "#0c5f40",
+      "700": "#08442e",
+      "800": "#05291b",
+      "900": "#02120c",
+      "950": "#02120c"
+    }
+  },
+  "dimension": {
+    "spacing": {
+      "1": {
+        "$value": "0.25rem",
+        "$type": "dimension"
+      },
+      "2": {
+        "$value": "0.5rem",
+        "$type": "dimension"
+      },
+      "3": {
+        "$value": "0.75rem",
+        "$type": "dimension"
+      },
+      "4": {
+        "$value": "1rem",
+        "$type": "dimension"
+      },
+      "6": {
+        "$value": "1.5rem",
+        "$type": "dimension"
+      },
+      "8": {
+        "$value": "2rem",
+        "$type": "dimension"
+      },
+      "12": {
+        "$value": "3rem",
+        "$type": "dimension"
+      },
+      "16": {
+        "$value": "4rem",
+        "$type": "dimension"
+      }
+    },
+    "radius": {
+      "none": {
+        "$value": "0px",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "full": {
+        "$value": "9999px",
+        "$type": "dimension"
+      }
+    }
+  },
+  "fontFamily": {
+    "sans": {
+      "$value": "'Source Serif 4', 'Noto Serif', Georgia, serif",
+      "$type": "fontFamily"
+    },
+    "mono": {
+      "$value": "'JetBrains Mono', ui-monospace, monospace",
+      "$type": "fontFamily"
+    }
+  }
+}

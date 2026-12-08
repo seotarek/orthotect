@@ -1,0 +1,161 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "color": {
+    "neutral": {
+      "0": "#f9f9f9",
+      "50": "#f1f1f1",
+      "100": "#e5e5e5",
+      "200": "#cccccc",
+      "300": "#aaaaaa",
+      "400": "#818181",
+      "500": "#3a3a3a",
+      "600": "#313131",
+      "700": "#282828",
+      "800": "#1e1e1e",
+      "900": "#141414",
+      "950": "#0c0c0c"
+    },
+    "brand": {
+      "0": "#f8fbfc",
+      "50": "#eef5f7",
+      "100": "#e0edf1",
+      "200": "#c0dbe2",
+      "300": "#97c3cf",
+      "400": "#65a6b8",
+      "500": "#0e7490",
+      "600": "#0c6179",
+      "700": "#0a5063",
+      "800": "#073c4b",
+      "900": "#052731",
+      "950": "#03181e"
+    },
+    "danger": {
+      "0": "#fdf8f8",
+      "50": "#faefef",
+      "100": "#f6e1e1",
+      "200": "#edc4c4",
+      "300": "#e19d9d",
+      "400": "#d26e6e",
+      "500": "#b91c1c",
+      "600": "#9b1818",
+      "700": "#801313",
+      "800": "#600f0f",
+      "900": "#3f0a0a",
+      "950": "#270606"
+    },
+    "focusring": {
+      "0": "#f8f9fd",
+      "50": "#eff2f9",
+      "100": "#e2e6f5",
+      "200": "#c4cdea",
+      "300": "#9eaddd",
+      "400": "#6f85cc",
+      "500": "#1e40af",
+      "600": "#193693",
+      "700": "#152c79",
+      "800": "#10215b",
+      "900": "#0a163b",
+      "950": "#060d25"
+    },
+    "warning": {
+      "0": "#fcfaf8",
+      "50": "#f8f4ee",
+      "100": "#f3ebdf",
+      "200": "#e7d6bf",
+      "300": "#d7bb94",
+      "400": "#c39b60",
+      "500": "#a16207",
+      "600": "#875206",
+      "700": "#6f4405",
+      "800": "#543304",
+      "900": "#372102",
+      "950": "#221501"
+    },
+    "success": {
+      "0": "#f5faf9",
+      "50": "#e7f3ef",
+      "100": "#cfe8df",
+      "200": "#9fd0bf",
+      "300": "#6eb99f",
+      "400": "#3ea17f",
+      "500": "#0e8a5f",
+      "600": "#0b6b4a",
+      "700": "#084d35",
+      "800": "#052e20",
+      "900": "#02150e",
+      "950": "#02150e"
+    }
+  },
+  "dimension": {
+    "spacing": {
+      "1": {
+        "$value": "0.25rem",
+        "$type": "dimension"
+      },
+      "2": {
+        "$value": "0.5rem",
+        "$type": "dimension"
+      },
+      "3": {
+        "$value": "0.75rem",
+        "$type": "dimension"
+      },
+      "4": {
+        "$value": "1rem",
+        "$type": "dimension"
+      },
+      "6": {
+        "$value": "1.5rem",
+        "$type": "dimension"
+      },
+      "8": {
+        "$value": "2rem",
+        "$type": "dimension"
+      },
+      "12": {
+        "$value": "3rem",
+        "$type": "dimension"
+      },
+      "16": {
+        "$value": "4rem",
+        "$type": "dimension"
+      }
+    },
+    "radius": {
+      "none": {
+        "$value": "0px",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "full": {
+        "$value": "9999px",
+        "$type": "dimension"
+      }
+    }
+  },
+  "fontFamily": {
+    "sans": {
+      "$value": "'Atkinson Hyperlegible', 'Noto Sans', system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "mono": {
+      "$value": "'Atkinson Hyperlegible Mono', ui-monospace, monospace",
+      "$type": "fontFamily"
+    }
+  }
+}

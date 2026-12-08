@@ -73,6 +73,8 @@ orthotect/
 │   ├── security_baseline.py # Committed, reviewable SAST allowlist (file + rule + line + justification)
 │   ├── exit_codes.py        # Exit-code contract (0 = pass, 1 = violation, 2 = tool error)
 │   ├── tokens/              # W3C DTCG 3-Tier Design Tokens (Primitives, Semantics, Motion, Ergonomics)
+│   │   ├── systems.json     # Design-system registry (id, name, tier, path)
+│   │   └── systems/         # Five self-contained systems: core, ember, verdant, slate, lumen
 │   └── fsm/                 # State Machine Specifications (Buttons, Data Tables, Modal Dialogs)
 ├── knowledge/               # UI/UX Design Intelligence & Validated Style Recipes
 │   ├── schemas/             # JSON Schemas (design-reasoning, style-recipe, knowledge-record)
@@ -91,6 +93,7 @@ orthotect/
 │   ├── gate_no_slop.py           # Lexical & Pattern Slop Inspector
 │   ├── gate_cwv_budget.mjs       # WHATWG-Compliant DOM & Layout-Shift Budget
 │   ├── gate_security_audit.py    # Enterprise SAST & OWASP/CWE Threat Defense Engine (facade)
+│   ├── gate_system_integrity.py  # Multi-System Token Integrity (contrast, distinctness, token families)
 │   ├── _security/                # SAST implementation: patterns, ast, taint, scanner, cli
 │   └── run_all_gates.py          # Parallel Master Gate Orchestrator (ThreadPoolExecutor)
 ├── skills/                  # 22 Modular AI Agent Skills (Agent Skills Specification Compliant)
@@ -132,7 +135,7 @@ orthotect/
 Run the verification suite against your target project:
 
 ```bash
-npx orthotect verify .                # 1. Verify target project against all 6 deterministic quality gates
+npx orthotect verify .                # 1. Verify target project against all 7 deterministic quality gates
 npx orthotect verify . --fix          # 2. Auto-heal physical CSS coordinates in-place (margin-left → margin-inline-start)
 npx orthotect security .              # 3. Run enterprise cybersecurity & vulnerability audit gate
 npx orthotect hooks install           # 4. Install zero-dependency Git pre-commit hook (blocks non-compliant commits)
@@ -142,7 +145,7 @@ npx orthotect verify ./src --format sarif > orthotect.sarif   # 7. GitHub Code S
 npm run check:release-sync            # 8. Check version parity across package, docs, and releases
 ```
 
-> **Dependency note.** Five of the six gates run on Python/Node built-ins alone. The DOM &
+> **Dependency note.** Six of the seven gates run on Python/Node built-ins alone. The DOM &
 > Layout-Shift gate parses HTML through `parse5`, the single declared runtime dependency, which
 > ships with the published package — so `npx orthotect verify .` always has it. Working from a
 > **bare checkout** of this repository instead requires one install first: `npm ci`. Without it
@@ -167,7 +170,7 @@ Orthotect distinguishes **"your code is bad"** from **"the tool could not run"**
 | `1` | **VIOLATION** — a gate evaluated the code and found a breach | The audited code |
 | `2` | **TOOL ERROR** — a gate could not evaluate anything (missing `parse5`, absent/unparsable tokens, missing FSM specs, target path does not exist, unexpected crash) | The environment or configuration |
 
-Exit `2` outranks exit `1` when the six gates are aggregated: if any gate could not run, the remaining results are incomplete and the run cannot certify the target. Any non-zero status other than `1` or `2` (a crashed child, a signal kill) is also reported as `2`, because a gate that never completed makes no claim about the code.
+Exit `2` outranks exit `1` when the gates are aggregated: if any gate could not run, the remaining results are incomplete and the run cannot certify the target. Any non-zero status other than `1` or `2` (a crashed child, a signal kill) is also reported as `2`, because a gate that never completed makes no claim about the code.
 
 ```bash
 npx orthotect verify .
@@ -253,7 +256,7 @@ changed but the tool did not".
 
 ### 🧱 Gate Implementation Layout
 
-Four of the six gates are single modules. The two largest — BiDi and the security audit — are
+Four of the seven gates are single modules. The two largest — BiDi and the security audit — are
 packages, because each holds several genuinely separate concerns that were only ever coupled by
 being in the same file:
 
@@ -305,6 +308,43 @@ Orthotect automatically discovers `orthotect.config.json` in your repository roo
 ```
 
 Every key above is wired into the gates: `exclude` filters the scan scope, `cwv.maxDomDepth` / `cwv.maxDomNodes` set the DOM budgets (`0` disables the node budget), `bidi.allowCamelCase` relaxes the JSX/React Native property check only, and `contrast.level` escalates enforcement from AA to AAA.
+
+### 🎨 Design Systems (`core/tokens/systems/`)
+
+Orthotect ships **five** design systems, each a complete DTCG token set with its own primitives,
+semantic themes, motion physics and ergonomic constants. They are not recolours of one another:
+every system declares a distinct palette, a distinct typeface, and a distinct interaction motif.
+
+| System | Tier | Canvas / Action (emitted) | Motif | Typeface |
+| :--- | :--- | :--- | :--- | :--- |
+| **Core** | enterprise-default | `#f8fafc` / `#4338ca` | The baseline console | `system-ui` |
+| **Ember** | incident-response | `#f0f0f0` / `#a3370a` | Fault line | IBM Plex Sans Condensed |
+| **Verdant** | longitudinal-clinical | `#f1f2f1` / `#126c33` | Growth rule | Source Serif 4 |
+| **Slate** | audit-administration | `#f0f1f2` / `#812c0f` | Ledger rule | IBM Plex Sans |
+| **Lumen** | public-accessibility | `#f1f1f1` / `#0c6179` | Focus halo | Atkinson Hyperlegible |
+
+The registry at `core/tokens/systems.json` is the single source of truth. Every system resolves
+through the same deterministic compiler, so its contrast pairs are verified at build time by the
+same WCAG 2.2 equations that govern the core palette — a system that cannot reach its contrast
+target fails the compile rather than shipping a broken theme.
+
+```bash
+# List every registered system
+node bin/orthotect.js systems list
+
+# Compile all systems into the showcase
+node bin/orthotect.js systems build
+
+# Compile a single system to a chosen directory
+node bin/orthotect.js systems build ember --out ./dist/tokens
+```
+
+`Lumen` is the accessibility reference: it declares zero motion, and the Multi-System gate rejects
+any non-zero duration it might emit, so a reduced-motion contract cannot silently regress. The
+`Multi-System Token Integrity` gate enforces the whole contract — manifest resolvability, per-system
+contrast, palette distinctness, and the presence of every token family (`--ot-space-*`,
+`--ot-radius-*`, `--ot-font-*`, `--ot-motion-*`). An unknown system id exits `2`, not `1`, because
+that is a caller error rather than a rule violation.
 
 ### 🗂️ Security Baseline (`orthotect-security-baseline.json`)
 
@@ -439,7 +479,7 @@ To prevent version discrepancies between npm packages, local source code, docume
 npm run check:release-sync            # Verifies package.json, lockfile, CLI banner, tokens, styles, docs & git tags match
 ```
 
-Whenever a new version is tagged, GitHub Actions validates all 614 unit and integration tests, executes all 6 gates, and publishes synchronized releases simultaneously.
+Whenever a new version is tagged, GitHub Actions validates all 614 unit and integration tests, executes all 7 gates, and publishes synchronized releases simultaneously.
 
 ---
 

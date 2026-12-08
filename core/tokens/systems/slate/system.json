@@ -1,0 +1,27 @@
+{
+  "id": "slate",
+  "name": "Slate",
+  "tier": "audit-administration",
+  "tagline": "Every change has a signature.",
+  "context": "Audit trails, registries, administrative review",
+  "motif": "Ledger rule",
+  "motifDescription": "A double ledger rule with tabular figures; provenance is shown as a labelled badge.",
+  "fontSans": "'IBM Plex Sans', 'Noto Sans', system-ui, sans-serif",
+  "fontMono": "'IBM Plex Mono', ui-monospace, monospace",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "palette": {
+    "neutralBase": "#2b3445",
+    "brandBase": "#9a3412",
+    "dangerBase": "#b91c1c",
+    "support": {
+      "verified": "#0f766e",
+      "warning": "#a16207"
+    }
+  },
+  "motion": {
+    "snappy": "160ms cubic-bezier(0.2, 0.0, 0, 1.0)",
+    "standard": "240ms cubic-bezier(0.2, 0.0, 0, 1.0)",
+    "expressive": "340ms cubic-bezier(0.16, 1, 0.3, 1)"
+  },
+  "contrastPairs": 40
+}
