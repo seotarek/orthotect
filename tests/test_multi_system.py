@@ -6,6 +6,7 @@ canonical core system, with zero contrast regressions.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -85,9 +86,15 @@ class TestMultiSystemArchitecture(unittest.TestCase):
     def test_zero_motion_system_declares_no_animation_duration(self):
         lumen_dir = os.path.join(ROOT, 'core', 'tokens', 'systems', 'lumen')
         css = compile_tokens(lumen_dir)
-        motion_lines = [ln.strip() for ln in css.splitlines() if '--ot-motion-' in ln]
-        self.assertTrue(motion_lines, 'lumen must still declare motion tokens')
-        for line in motion_lines:
+        spring_lines = [ln.strip() for ln in css.splitlines() if '--ot-motion-' in ln]
+        self.assertTrue(spring_lines, 'lumen must still declare motion tokens')
+        # The contract is about emitted durations, not token names: an ergonomic
+        # policy token such as --ot-motion-policy-reduced-motion-only legitimately
+        # shares the --ot-motion- prefix but carries no timing value.
+        duration = re.compile(r'\b\d*\.?\d+m?s\b')
+        timed = [ln for ln in spring_lines if duration.search(ln)]
+        self.assertTrue(timed, 'lumen must still emit spring durations')
+        for line in timed:
             self.assertIn('0ms', line, f'zero-motion system leaked duration: {line}')
 
     def test_cli_systems_list_and_build(self):
@@ -134,6 +141,70 @@ class TestMultiSystemArchitecture(unittest.TestCase):
             for sys in self.systems:
                 sems = load(os.path.join(ROOT, sys['path'], 'semantics.json'))
                 self.assertIn(theme, sems['theme'], sys['id'])
+
+
+class TestEmittedCustomProperties(unittest.TestCase):
+    """The compiler must emit CSS-legal, addressable custom properties.
+
+    Two defects motivated these tests. CSS custom properties are case-sensitive,
+    so a camelCase token key emitted verbatim never matched the kebab-case
+    reference in stylesheets. And primitive colour ramps were resolved inline but
+    never exposed, so any component reaching for a raw step got nothing.
+    """
+
+    def setUp(self):
+        self.css = {}
+        for sys in load(MANIFEST)['systems']:
+            path = os.path.join(ROOT, 'examples', 'golden-showcase', 'systems',
+                                f"{sys['id']}.css")
+            with open(path, encoding='utf-8') as f:
+                self.css[sys['id']] = f.read()
+
+    def test_no_uppercase_in_emitted_property_names(self):
+        for sid, css in self.css.items():
+            bad = [n for n in re.findall(r'--ot-[A-Za-z0-9-]+', css) if n != n.lower()]
+            self.assertEqual(bad, [], f'{sid} emits case-sensitive names: {sorted(set(bad))}')
+
+    def test_primitive_color_ramps_are_exposed(self):
+        for sid, css in self.css.items():
+            steps = set(re.findall(r'--ot-color-neutral-[0-9]+', css))
+            self.assertTrue(steps, f'{sid} exposes no primitive colour ramp')
+            self.assertTrue({'--ot-color-neutral-500', '--ot-color-neutral-950'} <= steps,
+                            f'{sid} ramp is missing canonical steps: {sorted(steps)}')
+
+    def test_every_referenced_property_is_defined(self):
+        """A var() with no matching declaration silently falls back, which hides
+        a broken token contract behind a wrong-but-plausible colour."""
+        page = os.path.join(ROOT, 'examples', 'golden-showcase', 'index.html')
+        with open(page, encoding='utf-8') as f:
+            used = set(re.findall(r'var\((--ot-[A-Za-z0-9-]+)', f.read()))
+        for sid, css in self.css.items():
+            defined = set(re.findall(r'(--ot-[A-Za-z0-9-]+)\s*:', css))
+            missing = sorted(used - defined)
+            self.assertEqual(missing, [], f'{sid} is missing definitions for {missing}')
+
+    def test_semantic_positive_exists_with_contrast(self):
+        """The positive-state colour is semantic, not a raw ramp, so it survives
+        each system naming its positive ramp differently."""
+        for sys in load(MANIFEST)['systems']:
+            base = os.path.join(ROOT, sys['path'])
+            with open(os.path.join(base, 'semantics.json'), encoding='utf-8') as f:
+                sem = json.load(f)
+            with open(os.path.join(base, 'primitives.json'), encoding='utf-8') as f:
+                prim = json.load(f)
+            for theme in ('light', 'dark'):
+                tok = sem['theme'][theme]['content'].get('positive')
+                self.assertIsNotNone(tok, f"{sys['id']}/{theme} has no positive token")
+                fg = resolve_ref(tok['$value'], prim)
+                surfaces = sem['theme'][theme]['surface']
+                for name in ('canvas', 'panel', 'subtle', 'elevated'):
+                    bg = resolve_ref(surfaces[name]['$value'], prim)
+                    ratio = calculate_contrast(fg, bg)
+                    self.assertIsNotNone(ratio, f"{sys['id']}/{theme}/{name} unresolvable")
+                    self.assertGreaterEqual(
+                        ratio, 4.5,
+                        f"{sys['id']}/{theme} positive on {name} is {ratio:.2f} < 4.5"
+                    )
 
 
 class TestShowcaseSystemSwitcher(unittest.TestCase):

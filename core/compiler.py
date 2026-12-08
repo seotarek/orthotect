@@ -262,6 +262,25 @@ def verify_theme_contrast(theme_dict, prims, theme_label, tokens_dir=None):
 
     return results
 
+_CAMEL_BOUNDARY = re.compile(r'(?<=[a-z0-9])(?=[A-Z])')
+
+
+def css_name(key):
+    """Map a DTCG token key onto a CSS-legal custom-property segment.
+
+    CSS custom properties are case-sensitive, so `primaryHover` emitted
+    verbatim produces `--ot-action-primaryHover`, which never matches the
+    `--ot-action-primary-hover` that stylesheets reference. Emitting only
+    lowercase-hyphenated names keeps the generated CSS addressable and matches
+    the kebab-case convention used across components and templates.
+
+        primaryHover -> primary-hover
+        fittsLaw     -> fitts-law
+        minimumTouchTarget -> minimum-touch-target
+    """
+    return _CAMEL_BOUNDARY.sub('-', key).lower()
+
+
 def compile_tokens(tokens_dir):
     prim_file = os.path.join(tokens_dir, 'primitives.json')
     sem_file = os.path.join(tokens_dir, 'semantics.json')
@@ -349,13 +368,37 @@ def compile_tokens(tokens_dir):
             for k in sorted(group.keys()):
                 v = group[k]
                 if isinstance(v, dict) and '$value' in v:
-                    prim_lines.append(f"  --ot-{css_scale}-{k}: {v['$value']};")
+                    prim_lines.append(f"  --ot-{css_scale}-{css_name(k)}: {v['$value']};")
     font_family = prims.get('fontFamily', {})
     if isinstance(font_family, dict):
         for k in sorted(font_family.keys()):
             v = font_family[k]
             if isinstance(v, dict) and '$value' in v:
-                prim_lines.append(f"  --ot-font-{k}: {v['$value']};")
+                prim_lines.append(f"  --ot-font-{css_name(k)}: {v['$value']};")
+    # Colour ramps are resolved inline into semantic values today, but components
+    # legitimately reach for a raw step (--ot-color-success-500), so expose each
+    # step. Primitive ramps live in their own namespace and never collide with
+    # the semantic layer, which emits --ot-<group>-<token> instead.
+    color_ramps = prims.get('color', {})
+    if isinstance(color_ramps, dict):
+        for group in sorted(color_ramps.keys()):
+            steps = color_ramps[group]
+            if not isinstance(steps, dict):
+                continue
+            for step in sorted(steps.keys()):
+                v = steps[step]
+                # Accept both the DTCG-wrapped form ({'$value': '#fff'}) used by
+                # core and the bare-string form used by the per-system primitive
+                # files. Rejecting the bare form silently dropped every colour
+                # ramp for four of the five systems.
+                if isinstance(v, dict):
+                    val = v.get('$value')
+                else:
+                    val = v
+                if isinstance(val, str) and val:
+                    prim_lines.append(
+                        f"  --ot-color-{css_name(group)}-{step}: {val};"
+                    )
     if prim_lines:
         lines.append("  /* --- Primitive Scale (spacing, radius, font) --- */")
         lines.extend(prim_lines)
@@ -372,7 +415,7 @@ def compile_tokens(tokens_dir):
                 continue
             val = v.get('cssFallback') or v.get('$value')
             if val:
-                lines.append(f"  --ot-motion-{k}: {val};")
+                lines.append(f"  --ot-motion-{css_name(k)}: {val};")
         lines.append("")
 
     # 3. Ergonomics tokens. ergonomics.json is rooted directly at its categories
@@ -392,7 +435,7 @@ def compile_tokens(tokens_dir):
                 if not emitted:
                     lines.append("  /* --- Cognitive Ergonomics & Fitts Law --- */")
                     emitted = True
-                lines.append(f"  --ot-{category}-{k}: {val};")
+                lines.append(f"  --ot-{css_name(category)}-{css_name(k)}: {val};")
         if emitted:
             lines.append("")
 
@@ -406,7 +449,7 @@ def compile_tokens(tokens_dir):
                 if isinstance(token_data, dict) and '$value' in token_data:
                     raw_val = token_data['$value']
                     resolved = resolve_ref(raw_val, prims)
-                    lines.append(f"  --ot-{group_name}-{token_name}: {resolved};")
+                    lines.append(f"  --ot-{css_name(group_name)}-{css_name(token_name)}: {resolved};")
     lines.append("}")
     lines.append("")
 
@@ -422,7 +465,7 @@ def compile_tokens(tokens_dir):
                     if isinstance(token_data, dict) and '$value' in token_data:
                         raw_val = token_data['$value']
                         resolved = resolve_ref(raw_val, prims)
-                        lines.append(f"  --ot-{group_name}-{token_name}: {resolved};")
+                        lines.append(f"  --ot-{css_name(group_name)}-{css_name(token_name)}: {resolved};")
         lines.append("}")
         lines.append("")
 
@@ -436,7 +479,7 @@ def compile_tokens(tokens_dir):
                     if isinstance(token_data, dict) and '$value' in token_data:
                         raw_val = token_data['$value']
                         resolved = resolve_ref(raw_val, prims)
-                        lines.append(f"    --ot-{group_name}-{token_name}: {resolved};")
+                        lines.append(f"    --ot-{css_name(group_name)}-{css_name(token_name)}: {resolved};")
         lines.append("  }")
         lines.append("}")
         lines.append("")

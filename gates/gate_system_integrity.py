@@ -18,6 +18,7 @@ Exit codes (see core/exit_codes.py):
   2 = the gate could not run (missing manifest/compiler, unreadable files).
 """
 import json
+import re
 import os
 import sys
 
@@ -160,8 +161,15 @@ def main():
                 continue
             motion = meta.get('motion') or {}
             if motion and all(str(v).startswith('0ms') for v in motion.values()):
-                bad = [ln for ln in css.splitlines()
-                       if '--ot-motion-' in ln and '0ms' not in ln]
+                # The contract is about emitted durations, not the --ot-motion-
+                # prefix: an ergonomic policy token such as
+                # --ot-motion-policy-reduced-motion-only shares the prefix while
+                # carrying a boolean, so matching on the prefix alone produces a
+                # false violation.
+                duration = re.compile(r'\b\d*\.?\d+m?s\b')
+                timed = [ln for ln in css.splitlines()
+                         if '--ot-motion-' in ln and duration.search(ln)]
+                bad = [ln for ln in timed if '0ms' not in ln]
                 if bad:
                     violations.append(
                         f'{sid}: zero-motion system emits non-zero duration: {bad[0].strip()}')

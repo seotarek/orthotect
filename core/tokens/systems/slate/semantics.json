@@ -35,6 +35,10 @@
         "inverse": {
           "$value": "#ffffff",
           "$type": "color"
+        },
+        "positive": {
+          "$value": "#646464",
+          "$type": "color"
         }
       },
       "border": {
@@ -104,6 +108,10 @@
         },
         "inverse": {
           "$value": "#ffffff",
+          "$type": "color"
+        },
+        "positive": {
+          "$value": "#9c9c9c",
           "$type": "color"
         }
       },
