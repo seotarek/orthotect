@@ -1,0 +1,147 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "color": {
+    "neutral": {
+      "0": "#f9f9f9",
+      "50": "#f0f1f2",
+      "100": "#e3e5e7",
+      "200": "#c8cacf",
+      "300": "#a4a8af",
+      "400": "#777d88",
+      "500": "#2b3445",
+      "600": "#242c3a",
+      "700": "#1e2430",
+      "800": "#161b24",
+      "900": "#0f1217",
+      "950": "#090b0e"
+    },
+    "brand": {
+      "0": "#fcf9f8",
+      "50": "#f8f1ee",
+      "100": "#f2e5e0",
+      "200": "#e5cac1",
+      "300": "#d4a899",
+      "400": "#be7d67",
+      "500": "#9a3412",
+      "600": "#812c0f",
+      "700": "#6a240c",
+      "800": "#501b09",
+      "900": "#341206",
+      "950": "#200b04"
+    },
+    "danger": {
+      "0": "#fdf8f8",
+      "50": "#faefef",
+      "100": "#f6e1e1",
+      "200": "#edc4c4",
+      "300": "#e19d9d",
+      "400": "#d26e6e",
+      "500": "#b91c1c",
+      "600": "#9b1818",
+      "700": "#801313",
+      "800": "#600f0f",
+      "900": "#3f0a0a",
+      "950": "#270606"
+    },
+    "verified": {
+      "0": "#f8fbfb",
+      "50": "#eef5f5",
+      "100": "#e0edec",
+      "200": "#c1dbd9",
+      "300": "#98c4c1",
+      "400": "#65a7a2",
+      "500": "#0f766e",
+      "600": "#0d635c",
+      "700": "#0a514c",
+      "800": "#083d39",
+      "900": "#052825",
+      "950": "#031917"
+    },
+    "warning": {
+      "0": "#fcfaf8",
+      "50": "#f8f4ee",
+      "100": "#f3ebdf",
+      "200": "#e7d6bf",
+      "300": "#d7bb94",
+      "400": "#c39b60",
+      "500": "#a16207",
+      "600": "#875206",
+      "700": "#6f4405",
+      "800": "#543304",
+      "900": "#372102",
+      "950": "#221501"
+    }
+  },
+  "dimension": {
+    "spacing": {
+      "1": {
+        "$value": "0.25rem",
+        "$type": "dimension"
+      },
+      "2": {
+        "$value": "0.5rem",
+        "$type": "dimension"
+      },
+      "3": {
+        "$value": "0.75rem",
+        "$type": "dimension"
+      },
+      "4": {
+        "$value": "1rem",
+        "$type": "dimension"
+      },
+      "6": {
+        "$value": "1.5rem",
+        "$type": "dimension"
+      },
+      "8": {
+        "$value": "2rem",
+        "$type": "dimension"
+      },
+      "12": {
+        "$value": "3rem",
+        "$type": "dimension"
+      },
+      "16": {
+        "$value": "4rem",
+        "$type": "dimension"
+      }
+    },
+    "radius": {
+      "none": {
+        "$value": "0px",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "full": {
+        "$value": "9999px",
+        "$type": "dimension"
+      }
+    }
+  },
+  "fontFamily": {
+    "sans": {
+      "$value": "'IBM Plex Sans', 'Noto Sans', system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "mono": {
+      "$value": "'IBM Plex Mono', ui-monospace, monospace",
+      "$type": "fontFamily"
+    }
+  }
+}

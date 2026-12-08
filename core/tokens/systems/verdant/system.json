@@ -1,0 +1,27 @@
+{
+  "id": "verdant",
+  "name": "Verdant",
+  "tier": "longitudinal-clinical",
+  "tagline": "Slow signals, read correctly.",
+  "context": "Longitudinal monitoring, chronic care, cohort review",
+  "motif": "Growth rule",
+  "motifDescription": "A measured baseline rule with a soft upward tick, encoding trend without implying success.",
+  "fontSans": "'Source Serif 4', 'Noto Serif', Georgia, serif",
+  "fontMono": "'JetBrains Mono', ui-monospace, monospace",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "palette": {
+    "neutralBase": "#33403a",
+    "brandBase": "#15803d",
+    "dangerBase": "#b91c1c",
+    "support": {
+      "info": "#0e7490",
+      "warning": "#a16207"
+    }
+  },
+  "motion": {
+    "snappy": "200ms cubic-bezier(0.4, 0.0, 0.2, 1.0)",
+    "standard": "280ms cubic-bezier(0.4, 0.0, 0.2, 1.0)",
+    "expressive": "420ms cubic-bezier(0.16, 1, 0.3, 1)"
+  },
+  "contrastPairs": 40
+}

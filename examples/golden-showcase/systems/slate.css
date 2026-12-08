@@ -1,0 +1,141 @@
+/**
+ * Orthotect Design System Tokens
+ * Generated deterministically from W3C DTCG token architecture.
+ * Directional-Neutral (100% CSS Logical Properties).
+ *
+ * Semantic Contrast Verification (WCAG 2.2 Math):
+ *   - [light] Content Primary on Canvas (surface.canvas vs content.primary): 16.6:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Primary on Panel (surface.panel vs content.primary): 17.8:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Primary on Subtle Surface (surface.subtle vs content.primary): 14.9:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Primary on Elevated Surface (surface.elevated vs content.primary): 17.8:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Secondary on Canvas (surface.canvas vs content.secondary): 12.4:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Secondary on Panel (surface.panel vs content.secondary): 13.3:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Secondary on Subtle Surface (surface.subtle vs content.secondary): 11.1:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Secondary on Elevated Surface (surface.elevated vs content.secondary): 13.3:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Tertiary on Canvas (surface.canvas vs content.tertiary): 11.1:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Content Tertiary on Panel (surface.panel vs content.tertiary): 11.9:1 (WCAG AAA - Tier: normal_text)
+ *   - [light] Inverse Text on Action Primary (action.primary vs content.inverse): 9.1:1 (WCAG AAA - Tier: action_text)
+ *   - [light] Inverse Text on Action Primary Hover (action.primaryHover vs content.inverse): 11.2:1 (WCAG AAA - Tier: action_text)
+ *   - [light] Inverse Text on Action Danger (action.danger vs content.inverse): 8.3:1 (WCAG AAA - Tier: action_text)
+ *   - [light] Inverse Text on Action Danger Hover (action.dangerHover vs content.inverse): 10.4:1 (WCAG AAA - Tier: action_text)
+ *   - [light] Border Strong on Surface Panel (surface.panel vs border.strong): 13.3:1 (WCAG AAA - Tier: ui_control)
+ *   - [light] Border Strong on Surface Canvas (surface.canvas vs border.strong): 12.4:1 (WCAG AAA - Tier: ui_control)
+ *   - [light] Focus Indicator on Surface Canvas (surface.canvas vs border.focus): 8.1:1 (WCAG AAA - Tier: ui_control)
+ *   - [light] Focus Indicator on Surface Panel (surface.panel vs border.focus): 8.7:1 (WCAG AAA - Tier: ui_control)
+ *   - [light] Action Primary Control Boundary on Canvas (surface.canvas vs action.primary): 8.1:1 (WCAG AAA - Tier: ui_control)
+ *   - [light] Action Danger Control Boundary on Canvas (surface.canvas vs action.danger): 7.3:1 (WCAG AAA - Tier: ui_control)
+ *   - [dark] Content Primary on Canvas (surface.canvas vs content.primary): 17.4:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Primary on Panel (surface.panel vs content.primary): 16.6:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Primary on Subtle Surface (surface.subtle vs content.primary): 15.3:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Primary on Elevated Surface (surface.elevated vs content.primary): 15.3:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Secondary on Canvas (surface.canvas vs content.secondary): 8.3:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Secondary on Panel (surface.panel vs content.secondary): 7.9:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Secondary on Subtle Surface (surface.subtle vs content.secondary): 7.2:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Secondary on Elevated Surface (surface.elevated vs content.secondary): 7.2:1 (WCAG AAA - Tier: normal_text)
+ *   - [dark] Content Tertiary on Canvas (surface.canvas vs content.tertiary): 5.2:1 (WCAG AA - Tier: normal_text)
+ *   - [dark] Content Tertiary on Panel (surface.panel vs content.tertiary): 5.0:1 (WCAG AA - Tier: normal_text)
+ *   - [dark] Inverse Text on Action Primary (action.primary vs content.inverse): 6.5:1 (WCAG AA - Tier: action_text)
+ *   - [dark] Inverse Text on Action Primary Hover (action.primaryHover vs content.inverse): 9.1:1 (WCAG AAA - Tier: action_text)
+ *   - [dark] Inverse Text on Action Danger (action.danger vs content.inverse): 6.5:1 (WCAG AA - Tier: action_text)
+ *   - [dark] Inverse Text on Action Danger Hover (action.dangerHover vs content.inverse): 8.3:1 (WCAG AAA - Tier: action_text)
+ *   - [dark] Border Strong on Surface Panel (surface.panel vs border.strong): 4.5:1 (WCAG AAA - Tier: ui_control)
+ *   - [dark] Border Strong on Surface Canvas (surface.canvas vs border.strong): 4.8:1 (WCAG AAA - Tier: ui_control)
+ *   - [dark] Focus Indicator on Surface Canvas (surface.canvas vs border.focus): 5.9:1 (WCAG AAA - Tier: ui_control)
+ *   - [dark] Focus Indicator on Surface Panel (surface.panel vs border.focus): 5.6:1 (WCAG AAA - Tier: ui_control)
+ *   - [dark] Action Primary Control Boundary on Canvas (surface.canvas vs action.primary): 3.0:1 (WCAG AA - Tier: ui_control)
+ *   - [dark] Action Danger Control Boundary on Canvas (surface.canvas vs action.danger): 3.0:1 (WCAG AA - Tier: ui_control)
+ *
+ * NOTE: This is a compile-time mathematical token contrast audit for semantic token pairs.
+ * It certifies token design contracts, NOT full-interface WCAG conformance.
+ * Full runtime DOM and markup accessibility verification must be run using gates/gate_contrast_wcag.py.
+ */
+
+:root {
+  /* --- Primitive Scale (spacing, radius, font) --- */
+  --ot-space-1: 0.25rem;
+  --ot-space-12: 3rem;
+  --ot-space-16: 4rem;
+  --ot-space-2: 0.5rem;
+  --ot-space-3: 0.75rem;
+  --ot-space-4: 1rem;
+  --ot-space-6: 1.5rem;
+  --ot-space-8: 2rem;
+  --ot-radius-full: 9999px;
+  --ot-radius-lg: 12px;
+  --ot-radius-md: 8px;
+  --ot-radius-none: 0px;
+  --ot-radius-sm: 4px;
+  --ot-radius-xl: 16px;
+  --ot-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ot-font-sans: 'IBM Plex Sans', 'Noto Sans', system-ui, sans-serif;
+
+  /* --- Motion Springs --- */
+  --ot-motion-expressive: 340ms cubic-bezier(0.16, 1, 0.3, 1);
+  --ot-motion-snappy: 160ms cubic-bezier(0.2, 0.0, 0, 1.0);
+  --ot-motion-standard: 240ms cubic-bezier(0.2, 0.0, 0, 1.0);
+
+  /* --- Cognitive Ergonomics & Fitts Law --- */
+  --ot-fittsLaw-compactTarget: 28px;
+  --ot-fittsLaw-minimumDesktopTarget: 32px;
+  --ot-fittsLaw-minimumTouchTarget: 44px;
+  --ot-fittsLaw-safeMarginBetweenTargets: 8px;
+  --ot-millersLaw-maxFormFieldsPerStep: 6;
+  --ot-millersLaw-maxPrimaryNavItems: 7;
+  --ot-millersLaw-maxStatCardsPerRow: 4;
+
+  /* --- Semantic Tokens (Light Default) --- */
+  --ot-action-danger: #9b1818;
+  --ot-action-dangerHover: #801313;
+  --ot-action-primary: #812c0f;
+  --ot-action-primaryHover: #6a240c;
+  --ot-border-focus: #812c0f;
+  --ot-border-strong: #242c3a;
+  --ot-border-subtle: #c8cacf;
+  --ot-content-inverse: #ffffff;
+  --ot-content-primary: #0f1217;
+  --ot-content-secondary: #242c3a;
+  --ot-content-tertiary: #2b3445;
+  --ot-surface-canvas: #f0f1f2;
+  --ot-surface-elevated: #f9f9f9;
+  --ot-surface-panel: #f9f9f9;
+  --ot-surface-subtle: #e3e5e7;
+}
+
+/* --- Semantic Tokens (Dark Mode) --- */
+[data-theme="dark"] {
+  --ot-action-danger: #b91c1c;
+  --ot-action-dangerHover: #9b1818;
+  --ot-action-primary: #a04020;
+  --ot-action-primaryHover: #812c0f;
+  --ot-border-focus: #be7d67;
+  --ot-border-strong: #777d88;
+  --ot-border-subtle: #161b24;
+  --ot-content-inverse: #ffffff;
+  --ot-content-primary: #f0f1f2;
+  --ot-content-secondary: #a4a8af;
+  --ot-content-tertiary: #7e848e;
+  --ot-surface-canvas: #090b0e;
+  --ot-surface-elevated: #161b24;
+  --ot-surface-panel: #0f1217;
+  --ot-surface-subtle: #161b24;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ot-action-danger: #b91c1c;
+    --ot-action-dangerHover: #9b1818;
+    --ot-action-primary: #a04020;
+    --ot-action-primaryHover: #812c0f;
+    --ot-border-focus: #be7d67;
+    --ot-border-strong: #777d88;
+    --ot-border-subtle: #161b24;
+    --ot-content-inverse: #ffffff;
+    --ot-content-primary: #f0f1f2;
+    --ot-content-secondary: #a4a8af;
+    --ot-content-tertiary: #7e848e;
+    --ot-surface-canvas: #090b0e;
+    --ot-surface-elevated: #161b24;
+    --ot-surface-panel: #0f1217;
+    --ot-surface-subtle: #161b24;
+  }
+}

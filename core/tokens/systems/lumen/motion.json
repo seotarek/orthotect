@@ -1,0 +1,26 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "physics": {
+    "snappy": {
+      "cssFallback": "0ms",
+      "stiffness": 500,
+      "damping": 32,
+      "mass": 1
+    },
+    "standard": {
+      "cssFallback": "0ms",
+      "stiffness": 380,
+      "damping": 28,
+      "mass": 1
+    },
+    "expressive": {
+      "cssFallback": "0ms",
+      "stiffness": 260,
+      "damping": 22,
+      "mass": 1
+    }
+  },
+  "policy": {
+    "reducedMotion": "0ms !important"
+  }
+}

@@ -157,7 +157,7 @@ def main():
         # gates report violations and require manual remediation.
         if not is_json and not is_md and not is_sarif:
             print("ℹ️  [AUTO-FIX] In-place remediation is enabled for: True BiDi & Logical Properties.")
-            print("   Other gates (Contrast, FSM, Anti-Slop, CWV, Security) report violations for manual repair.\n")
+            print("   Other gates (Contrast, FSM, Anti-Slop, CWV, Security, Systems) report violations for manual repair.\n")
 
     gates = [
         ("WCAG 2.2 Mathematical Contrast", ["python3", os.path.join(root_dir, "gates", "gate_contrast_wcag.py"), target_dir]),
@@ -165,7 +165,8 @@ def main():
         ("Finite State Machine Integrity", ["python3", os.path.join(root_dir, "gates", "gate_fsm_integrity.py"), target_dir]),
         ("Anti-Slop Pattern Inspector", ["python3", os.path.join(root_dir, "gates", "gate_no_slop.py"), target_dir]),
         ("DOM & Layout-Shift Budget", ["node", os.path.join(root_dir, "gates", "gate_cwv_budget.mjs"), target_dir]),
-        ("Enterprise Security & Threat Audit", ["python3", os.path.join(root_dir, "gates", "gate_security_audit.py"), target_dir])
+        ("Enterprise Security & Threat Audit", ["python3", os.path.join(root_dir, "gates", "gate_security_audit.py"), target_dir]),
+        ("Multi-System Token Integrity", ["python3", os.path.join(root_dir, "gates", "gate_system_integrity.py")])
     ]
 
     if is_sarif:

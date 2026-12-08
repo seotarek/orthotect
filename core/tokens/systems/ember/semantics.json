@@ -1,0 +1,144 @@
+{
+  "theme": {
+    "light": {
+      "surface": {
+        "canvas": {
+          "$value": "#f0f0f0",
+          "$type": "color"
+        },
+        "panel": {
+          "$value": "#f9f8f8",
+          "$type": "color"
+        },
+        "subtle": {
+          "$value": "#e3e3e2",
+          "$type": "color"
+        },
+        "elevated": {
+          "$value": "#f9f8f8",
+          "$type": "color"
+        }
+      },
+      "content": {
+        "primary": {
+          "$value": "#0e0d0c",
+          "$type": "color"
+        },
+        "secondary": {
+          "$value": "#231f1d",
+          "$type": "color"
+        },
+        "tertiary": {
+          "$value": "#2a2522",
+          "$type": "color"
+        },
+        "inverse": {
+          "$value": "#ffffff",
+          "$type": "color"
+        }
+      },
+      "border": {
+        "subtle": {
+          "$value": "#c8c6c6",
+          "$type": "color"
+        },
+        "strong": {
+          "$value": "#231f1d",
+          "$type": "color"
+        },
+        "focus": {
+          "$value": "#a3370a",
+          "$type": "color"
+        }
+      },
+      "action": {
+        "primary": {
+          "$value": "#a3370a",
+          "$type": "color"
+        },
+        "primaryHover": {
+          "$value": "#862d08",
+          "$type": "color"
+        },
+        "danger": {
+          "$value": "#9b1818",
+          "$type": "color"
+        },
+        "dangerHover": {
+          "$value": "#801313",
+          "$type": "color"
+        }
+      }
+    },
+    "dark": {
+      "surface": {
+        "canvas": {
+          "$value": "#090807",
+          "$type": "color"
+        },
+        "panel": {
+          "$value": "#0e0d0c",
+          "$type": "color"
+        },
+        "subtle": {
+          "$value": "#161312",
+          "$type": "color"
+        },
+        "elevated": {
+          "$value": "#161312",
+          "$type": "color"
+        }
+      },
+      "content": {
+        "primary": {
+          "$value": "#f0f0f0",
+          "$type": "color"
+        },
+        "secondary": {
+          "$value": "#a3a1a0",
+          "$type": "color"
+        },
+        "tertiary": {
+          "$value": "#817d7c",
+          "$type": "color"
+        },
+        "inverse": {
+          "$value": "#ffffff",
+          "$type": "color"
+        }
+      },
+      "border": {
+        "subtle": {
+          "$value": "#161312",
+          "$type": "color"
+        },
+        "strong": {
+          "$value": "#777372",
+          "$type": "color"
+        },
+        "focus": {
+          "$value": "#d88563",
+          "$type": "color"
+        }
+      },
+      "action": {
+        "primary": {
+          "$value": "#c2410c",
+          "$type": "color"
+        },
+        "primaryHover": {
+          "$value": "#a3370a",
+          "$type": "color"
+        },
+        "danger": {
+          "$value": "#b91c1c",
+          "$type": "color"
+        },
+        "dangerHover": {
+          "$value": "#9b1818",
+          "$type": "color"
+        }
+      }
+    }
+  }
+}
